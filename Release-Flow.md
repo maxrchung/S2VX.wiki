@@ -7,7 +7,7 @@ This is pretty much exactly what we're doing now, just with an extra release bra
 
 When a new feature needs to be implemented, we, same as before, work in a new feature branch that is branched off of master. When we're finished with a change, we merge back into master after passing our continuous integration pipeline and reviews.
 
-When we're ready to release a build to GitHub, we start a pull request from master into release. This pull request has a special pipeline that requires a major, minor, or patch label to be added to the PR. The label is necessary to increment the proper [Semantic Versioning](https://semver.org/) of our release. Once the master to release PR has a proper label, is approved, and merged, a release pipeline runs that does a number of things:
+When we're ready to release a build to GitHub, we start a pull request into release from master. This pull request has a special pipeline that requires a major, minor, or patch label to be added to the PR. The label is necessary to increment the proper [Semantic Versioning](https://semver.org/) of our release. Once the master to release PR has a proper label, is approved, and merged, a release pipeline runs that does a number of things:
 
 1. Builds a zip that contains a win-x64 executable of S2VX and the sample Stories folder
 2. Generates release notes from accumulated pull request titles since the last release, courtesy of [Release Drafter](https://github.com/release-drafter/release-drafter)
