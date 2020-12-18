@@ -11,6 +11,6 @@ When we're ready to release a build to GitHub, we start a pull request into rele
 
 1. Builds a zip that contains a win-x64 executable of S2VX and the sample Stories folder
 2. Generates release notes from accumulated pull request titles since the last release, courtesy of [Release Drafter](https://github.com/release-drafter/release-drafter)
-3. Publishes a GitHub release that contains the source code, game zip, and the releases notes to this location: https://github.com/maxrchung/S2VX/releases
+3. Publishes a new GitHub release that contains the source code, game zip, and the releases notes to this location: https://github.com/maxrchung/S2VX/releases
 
 Note that there is just a single reused release branch. We don't need to create a new release branch for each release. Also, we should never be making feature branches off of release or merging release back to master. In this flow, all bug, hotfix, new changes go through master first and then to the release branch.
