@@ -5,7 +5,7 @@ I'm planning to change our Git structure just a bit so that we can incorporate a
 This is pretty much exactly what we're doing now, just with an extra release branch added to handle periodic releases. This system has 3 parts: 
  feature branches, a master branch, and a release branch. Feature branches are for working on new code/bug fixes, master contains the most up to date stable changes, and release is for explicitly creating a release to publish on GitHub.
 
-When a new feature needs to be implemented, we, same as before, work in a new feature branch that is branched off of master. When we're finished with a change, we merge back into master, after passing our continuous integration pipeline and reviews.
+When a new feature needs to be implemented, we, same as before, work in a new feature branch that is branched off of master. When we're finished with a change, we merge back into master after passing our continuous integration pipeline and reviews.
 
 When we're ready to release a build, we start a pull request from master into release. This pull request has a special pipeline that requires a major, minor, or patch label to be added to the PR. The label is necessary to increment the proper [Semantic Versioning](https://semver.org/) of our release. Once the master to release PR has a proper label, is approved, and merged, a release pipeline runs that does a number of things:
 
