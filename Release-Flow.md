@@ -1,9 +1,9 @@
 I'm planning to change our Git structure just a bit so that we can incorporate a release process through branching:
 
-![image](https://user-images.githubusercontent.com/3955187/102612850-594ff480-40e6-11eb-9a0a-82f777c7623c.png)
+![image](https://user-images.githubusercontent.com/3955187/102612963-8bf9ed00-40e6-11eb-9bf3-b65190c30756.png)
 
 This is pretty much exactly what we're doing now, just with an extra release branch added to handle periodic releases. This system has 3 parts: 
- feature branches, a master branch, and a release branch. Feature branches are for working on new code, master contains the most up to date stable changes, and release is for explicitly creating a release to publish on GitHub.
+ feature branches, a master branch, and a release branch. Feature branches are for working on new code/bug fixes, master contains the most up to date stable changes, and release is for explicitly creating a release to publish on GitHub.
 
 When a new feature needs to be implemented, we, same as before, work in a new feature branch that is branched off of master. When we're finished with a change, we merge back into master, after passing our continuous integration pipeline and reviews.
 
