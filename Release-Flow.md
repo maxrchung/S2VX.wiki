@@ -1,6 +1,6 @@
 I'm planning to change our Git structure just a bit so that we can incorporate a release process through branching:
 
-![image](https://user-images.githubusercontent.com/3955187/102612743-23ab0b80-40e6-11eb-9316-a6c0bf92cf2f.png)
+![image](https://user-images.githubusercontent.com/3955187/102612850-594ff480-40e6-11eb-9a0a-82f777c7623c.png)
 
 This is pretty much exactly what we're doing now, just with an extra release branch added to handle periodic releases. This system has 3 parts: 
  feature branches, a master branch, and a release branch. Feature branches are for working on new code, master contains the most up to date stable changes, and release is for explicitly creating a release to publish on GitHub.
