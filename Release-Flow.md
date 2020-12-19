@@ -10,7 +10,7 @@ When a new feature needs to be implemented, we, same as before, work in a new fe
 When we're ready to release a build to GitHub, we start a pull request into release from master. This pull request has a special pipeline that requires a major, minor, or patch label to be added to the PR. The label is necessary to increment the proper [Semantic Versioning](https://semver.org/) of our release. Once the master to release PR has a proper label, is approved, and merged, a release pipeline runs that does a number of things:
 
 1. Builds a zip that contains a win-x64 executable of S2VX and the sample Stories folder
-2. Generates release notes from accumulated pull request titles since the last release, courtesy of [Release Drafter](https://github.com/release-drafter/release-drafter)
+2. Generates release notes with [Release Drafter](https://github.com/release-drafter/release-drafter) from accumulated pull request titles since the last release
 3. Publishes a new GitHub release that contains the source code, game zip, and the releases notes to this location: https://github.com/maxrchung/S2VX/releases
 
 Note that there is just a single reused release branch. We don't need to create a new release branch for each release. Also, we should never be making feature branches off of release or merging release back to master. In this flow, all bug, hotfix, new changes must go through master first and then to the release branch.
