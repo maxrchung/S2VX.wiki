@@ -27,7 +27,7 @@ Periodically, we want to publish a new [GitHub release](https://github.com/maxrc
 1. Create an issue in the appropriate column of our [Kanban board](https://github.com/maxrchung/S2VX/projects/1).
 2. Flesh out the issue description with a proper "As a [certain person], I want to [do something], so that [we get a certain result]." structure. Provide additional notes or references in the issue description if applicable.
 3. If applicable, add the issue to a milestone.
-4. Create a pull request from master to release. The pull request name can be flexible, e.g. "Release for [some milestone]" or "Release [#.#.#]" or "Release [current date]".
+4. Create a pull request from master to release. The pull request name can be flexible as long as it starts with "Release", e.g. "Release for [some milestone]" or "Release [#.#.#]" or "Release [current date]".
 5. Add "Closed #[Issue name]" in the pull request description.
 6. Add a major, minor, or patch label to increment the appropriate [Semantic Version](https://semver.org/). In our case, a major change represents a breaking change to the story file format, a minor change represents a feature change, and a patch change represents a bug fix.
 7. Get 2 approvals from the other developers.
