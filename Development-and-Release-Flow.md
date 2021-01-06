@@ -16,7 +16,7 @@ Adding new functionality follows these steps:
 5. Create a feature branch that is branched off of master with the same name as the issue. Name the branch a reasonably short title. Change the issue title if you have to.
 6. Make changes and push to the feature branch.
 7. When ready, create a pull request from the feature branch to master.
-8. Add "Closed #[Issue name]" in the pull request description. Also add any relevant notes that would be useful to a reviewer.
+8. Add "Closed #[Issue number] " in the pull request description. Note the space after the number. Also add any relevant notes that would be useful to a reviewer.
 9. Add a feature or bug label to the pull request depending if, respectively, the change is adding new functionality or fixing existing functionality. These labels are used to categorize changes in the release notes.
 10. Get 2 approvals from the other developers.
 11. Merge change.
