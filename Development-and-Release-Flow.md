@@ -25,7 +25,7 @@ Adding new functionality follows these steps:
 Periodically, we want to publish a new [GitHub release](https://github.com/maxrchung/S2VX/releases) that contains an updated S2VX executable and release notes detailing what's happened since the last release. Typically this would happen after a milestone is finished, but we may make intermittent releases to fix bugs. To create a new release:
 
 1. Create an issue in the appropriate column of our [Kanban board](https://github.com/maxrchung/S2VX/projects/1).
-2. Flesh out the issue description with a proper "As a [certain person], I want to [do something], so that [we get a certain result]." structure. Provide additional notes or references in the issue description if applicable.
+2. Flesh out the issue description with a proper "As a [certain person], I want to [do something], so that [we get a certain result]." structure. This may not exactly make sense for a release, but it helps provide some context, e.g. if this release is for a milestone or a bug fix.
 3. If applicable, add the issue to a milestone.
 4. Create a pull request from master to release. The pull request name can be flexible as long as it starts with "Release", e.g. "Release for [some milestone]" or "Release [#.#.#]" or "Release [current date]".
 5. Add "Closed #[Issue name]" in the pull request description.
