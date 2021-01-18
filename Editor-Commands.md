@@ -14,7 +14,7 @@ S2VX allows for a wide range of appearance configurability. This page lists and 
 ## Rules and Background
 * All commands always require a StartTime, EndTime, Easing, StartValue, and EndValue.
     * [Easing](https://easings.net/) specifies the type of interpolation performed between StartValue and EndValue.
-    * StartTime and EndTime are in milliseconds and correspond to the absolute time of the story. In other words, EndTime is **not ** the duration of which the command will last.
+    * StartTime and EndTime are in milliseconds and correspond to the absolute time of the story. In other words, EndTime is **not** the duration of which the command will last.
     * If a command is instantaneous, then the EndValue of a Command will be ignored.
     * StartValue and EndValues of multiple commands need not be continuous (i.e. you can have a command going from value A to value B and then a subsequent command starting from value C. It does not need to start from value B)
     * Overlapping commands are allowed but may result in unintended behavior
