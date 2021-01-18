@@ -1,3 +1,11 @@
+# Table of Contents
+* [Introduction](#introduction)
+    * [Rules and Background](#rules-and-background)
+* [List of Commands](#list-of-commands)
+    * [ApproachesColor](#ApproachesColor)
+    * [ApproachesDistance](#ApproachesDistance)
+    * [ApproachesThickness](#ApproachesThickness)
+
 # Introduction
 S2VX allows for a wide range of appearance configurability. This page lists and describes all the commands which you can find in the Editor's Command Panel. If there are no commands of a certain type, as is the case when starting a brand new story, a default command will be added under-the-hood automatically (these defaults do not show on the Command Panel).
 
@@ -16,3 +24,18 @@ S2VX allows for a wide range of appearance configurability. This page lists and 
     * Color - In RGB, single-precision floating point, range of values: `(0, 0, 0)` to `(1, 1, 1)`
 
 # List of commands
+
+### ApproachesColor
+Value Type: Color
+
+Specifies the color of approach lines only for **non-hold notes**.
+
+### ApproachesDistance
+Value Type: Float
+
+Specifies the maximum distance of approach lines from their corresponding note or hold note. Approaches will first appear at this distance and move towards the note at a constant rate for the duration specified in [NotesShowTime](#notesshowtime). If set to a negative value, there will be gaps in the corners of the approach lines.
+
+### ApproachesThickness
+Value Type: Float
+
+Specifies the thickness of the approach lines.  If set to a negative value, there will be gaps in the corners of the approach lines.
