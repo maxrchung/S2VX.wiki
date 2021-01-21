@@ -151,7 +151,7 @@ Sets the color of non-hold notes.
 Value Type: Float
 Default: 100.0
 
-Sets the time, in milliseconds, in which notes fade in from 0 opacity to [NotesAlpha](#notesalpha) in a linear fashion. Negative values are allowed, but notes will still appear instantaneously in the same way as they would with a value of zero. However, a negative value will pause approaches at their [ApproachDistance](#approachdistance) for the given amount of time, effectively resulting in faster approaches without affecting the [NotesShowTime](#notesshowtime).
+Sets the time, in milliseconds, in which notes fade in from 0 opacity to [NotesAlpha](#notesalpha) in a linear fashion. Negative values are allowed, but notes will still appear instantaneously in the same way as they would with a value of zero. However, a negative value will pause approaches at their [ApproachesDistance](#approachesdistance) for the given amount of time, effectively resulting in faster approaches without affecting the [NotesShowTime](#notesshowtime).
 
 ### NotesFadeOutTime
 Value Type: Float
