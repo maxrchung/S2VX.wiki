@@ -17,7 +17,7 @@ Adding new functionality follows these steps:
 6. Make changes and push to the feature branch.
 7. When ready, create a pull request from the feature branch to master.
 8. Add "Closed #[Issue number] " in the pull request description. Note the space after the number. Also add any relevant notes that would be useful to a reviewer.
-9. Add a feature or bug label to the pull request depending if, respectively, the change is adding new functionality or fixing existing functionality. These labels are used to categorize changes in the release notes.
+9. Add a feature, bug, or BIGBUG label to the pull request depending if, respectively, the change is adding new functionality, fixing existing functionality, or fixing a catastrophic game crashing issue. These labels are used to categorize changes in the release notes.
 10. Get 2 approvals from the other developers.
 11. Merge change.
 12. Verify that the feature branch is deleted.
@@ -29,7 +29,7 @@ Periodically, we want to publish a new [GitHub release](https://github.com/maxrc
 3. If applicable, add the issue to a milestone.
 4. Create a pull request from master to release. The pull request name can be flexible as long as it starts with "Release", e.g. "Release for [some milestone]" or "Release [#.#.#]" or "Release [current date]".
 5. Add "Closed #[Issue name]" in the pull request description.
-6. Add a major, minor, or patch label to increment the appropriate [Semantic Version](https://semver.org/). In our case, a major change represents a breaking change to the story file format, a minor change represents a feature change, and a patch change represents a bug fix.
+6. Add a major, minor, or patch label to increment the appropriate [Semantic Version](https://semver.org/). In our case, a major change represents any breaking change to the story file format or gameplay, a minor change represents a backwards compatible feature change, and a patch change represents a backwards compatible bug fix.
 7. Get 2 approvals from the other developers.
 8. Merge change.
 
