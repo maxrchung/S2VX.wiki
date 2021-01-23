@@ -7,7 +7,7 @@ This process has 3 parts:
 2. A master branch that contains the most up to date stable changes
 3. A release branch for creating periodic GitHub releases
 
-## New Functionality
+# New Functionality
 
 Adding new functionality follows these steps:
 
@@ -24,7 +24,7 @@ Adding new functionality follows these steps:
 11. Merge change.
 12. Verify that the feature branch is deleted.
 
-## Releases
+# Releases
 
 Periodically, we want to publish a new [GitHub release](https://github.com/maxrchung/S2VX/releases) that contains an updated S2VX executable and release notes detailing what's happened since the last release. Typically this would happen after a milestone is finished, but we may make intermittent releases to fix bugs. To create a new release:
 
