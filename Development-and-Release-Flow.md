@@ -5,7 +5,7 @@ Our development process has a Feature->Master->Release flow that is enforced thr
 This process has 3 parts:
 1. Feature branches for working on new functionality
 2. A master branch that contains the most up to date stable changes
-3. A release branch for creating periodic GitHub releases.
+3. A release branch for creating periodic GitHub releases
 
 Adding new functionality follows these steps:
 
