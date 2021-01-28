@@ -33,8 +33,15 @@ Periodically, we want to publish a new [GitHub release](https://github.com/maxrc
 3. If applicable, add the issue to a milestone.
 4. Create a pull request from master to release. The pull request name can be flexible as long as it starts with "Release", e.g. "Release for [some milestone]" or "Release [#.#.#]" or "Release [current date]".
 5. Add "Closed #[Issue name]" in the pull request description.
-6. Add a major, minor, or patch label to increment the appropriate [Semantic Version](https://semver.org/). In our case, a major change represents any breaking change to the story file format or gameplay, a minor change represents a backwards compatible feature change, and a patch change represents a backwards compatible bug fix.
+6. Add a major, minor, or patch label to increment the appropriate [Semantic Version](https://semver.org/). In our case, a major change represents any breaking change to the story file format or gameplay, a minor change represents a backwards compatible feature change, and a patch change represents a backwards compatible bug fix. See [Determining Release Version](#Determining-Release-Version) for more details.
 7. Get 2 approvals from the other developers.
 8. Merge change.
 
 Most of the pull request rules should be enforced by the [validate-pull-requests](https://github.com/maxrchung/S2VX/blob/master/.github/workflows/validate-pull-request.yml) workflow, so if you read and fix the pipeline errors you should be able to resolve any problems.
+
+## Determining Release Version
+
+When we are incrementing the semantic version, we want to clearly define the differences between a patch, minor, and major change. Here are the criteria we will use to determine this. The team will always decide and make a release issue together, so there's always a group discussion before making a type of release. Any edge cases or grey areas will be ironed out in the group discussion.
+* A patch change is a bug fix, that is, a change that fixes the application to its intended functionality.
+* A minor change only contains backwards compatible features. By backwards compatible, we mean if the previous version of the game has the same visual, scoring, and gameplay functionality.
+* A major change contains any breaking (backwards incompatible) changes.
