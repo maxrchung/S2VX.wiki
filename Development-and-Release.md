@@ -43,7 +43,7 @@ Most of the pull request rules should be enforced by the [validate-pull-requests
 
 When we are incrementing the semantic version, we want to clearly define the differences between a patch, minor, and major change. The team will always decide and make a release issue together, so there's always a group discussion before making a type of release. Any edge cases or grey areas will be ironed out in this group discussion. Below are more general guidelines we can use to determine the release. 
 * A patch change is a bug fix, that is, a change that fixes the application to its intended functionality.
-* A minor change only contains backwards compatible features. By backwards compatible, we mean if the previous version of the game has the same _scoring_, _story format_, and _gameplay_ functionality.
+* A minor change only contains backwards compatible features. By backwards compatible, we mean if the previous version of the game has the same `scoring, story format, and gameplay` functionality.
 * A major change contains any breaking (backwards incompatible) changes.
 
 A few examples:
