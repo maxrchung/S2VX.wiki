@@ -82,6 +82,7 @@ Furthermore, the S2VXTestScene gives you several hooks into the osu!framework. T
 
 ```csharp
 private CommandPanelInputBar InputBar { get; set; }
+
 [Test]
 public void CreateAddInputBar_EditInputBar_IsSave() {
     AddStep("Create add input bar", () => Add(InputBar = CommandPanelInputBar.CreateAddInputBar()));
@@ -93,6 +94,8 @@ public void CreateAddInputBar_EditInputBar_IsSave() {
 This test verifies that the AddInputBar's button icon is the FontAwesome Save. What's wrong with this test? The problem is that iconButton is always null. This is because, notice, the AddStep() body is a anonymous function, and this function gets scheduled at a later time that osu!framework chooses. You can't just try and access InputBar.BtnSave immediately after adding a step like this. You should refactor this to something like this:
 
 ```csharp
+private CommandPanelInputBar InputBar { get; set; }
+
 [Test]
 public void CreateAddInputBar_EditInputBar_IsSave() {
     AddStep("Create add input bar", () => Add(InputBar = CommandPanelInputBar.CreateAddInputBar()));
@@ -105,6 +108,8 @@ public void CreateAddInputBar_EditInputBar_IsSave() {
 Or this:
 
 ```csharp
+private CommandPanelInputBar InputBar { get; set; }
+
 [Test]
 public void CreateAddInputBar_EditInputBar_IsSave() {
     AddStep("Create add input bar", () => Add(InputBar = CommandPanelInputBar.CreateAddInputBar()));
