@@ -12,7 +12,7 @@ In Visual Studio, you can also debug your code by placing breakpoints in your co
 ![image](https://user-images.githubusercontent.com/3955187/106693207-d5b17080-658a-11eb-806d-08791eb3af38.png)
 
 # HeadlessTests
-Headless tests are tests that use the NUnit hooks but do not use the osu!framework GUI. As we'll see, osu!framework has a nice visual testing GUI that lets you visually inspect and run tests. In contrast, headless tests run strictly in code.
+Headless tests are tests that use the NUnit hooks but do not use the osu!framework GUI. As we'll see in the next section, osu!framework has a nice visual testing GUI that lets you visually inspect and run tests. In contrast, headless tests run strictly in code.
 
 You can read this simple [MSDN guide to NUnit](https://docs.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-nunit) for a quick intro to NUnit and its syntax, followed by the [NUnit documentation](https://docs.nunit.org/articles/nunit/intro.html) for additional details. I'm not a NUnit expert by any means, nor do I expect us to be. I'll just present a simple snippet of one of our tests and briefly talk about its various parts:
 
@@ -53,10 +53,62 @@ public void Validate_NoInputs_HasErrorMessage() {
 ```
 
 # VisualTests
-osu!framework
+osu!framework has a testing framework that presents a nice GUI for you to execute tests visually. Read their [Development and Testing wiki page](https://github.com/ppy/osu-framework/wiki/Development-and-Testing) for a short intro to some of its perks. When you run the S2VX.Game.Tests project, it brings up this view:
 
-Link to osu framework wiki pages
+![image](https://user-images.githubusercontent.com/3955187/106696168-02688680-6591-11eb-80e7-68f6857acf44.png)
 
+The GUI should be pretty intuitive to use. You can run each test individually and at different speeds. Although I haven't had much luck with it, you can also take advantage of the dynamic compilation if you set up your environment correctly. The visual tests are written in a structure similar to the following:
+
+```csharp
+public class CommandPanelInputBarTests : S2VXTestScene {
+    private CommandPanelInputBar InputBar { get; set; }
+
+    [Test]
+    public void Tab_FocusOnFirstInput_ShiftsFocusToNextInput() {
+        AddStep("Create add input bar", () => Add(InputBar = CommandPanelInputBar.CreateAddInputBar()));
+        AddStep("Focus start time input", () => InputManager.ChangeFocus(InputBar.TxtStartTime));
+        AddStep("Press tab", () => InputManager.PressKey(Key.Tab));
+        AddAssert("Shifts focus to next input", () => InputBar.TxtEndTime.HasFocus);
+    }
+}
+```
+
+This test adds a CommandPanelInputBar into the testing container, selects the first input, tabs to the next input, and asserts that focus moves to the next input. Of important note, you must extend the test suite (CommandPanelInputBarTests) from S2VXTestScene for things to work properly. Each S2VXTestScene shows up as a new tab in the test GUI. The S2VXTestScene differs from the osu!framework default TestScene by constraining its content within a square shape. If you just used the normal TestScene, things would be stretched way too wide trying to fit a rectangle.
+
+Furthermore, the S2VXTestScene gives you several hooks into the osu!framework. This includes the InputManager, that allows you to manually enter key strokes and mouse actions, and AddStep/AddAssert, that execute testing steps. When writing visual tests, always try to use the AddStep/AddAssert for every section of your test case. This lets you carefully step through the test in the testing GUI, and, probably more importantly, can avoid some race conditions between the test execution and framework execution. Consider this example:
+
+
+```csharp
+private CommandPanelInputBar InputBar { get; set; }
+[Test]
+public void CreateAddInputBar_EditInputBar_IsSave() {
+    AddStep("Create add input bar", () => Add(InputBar = CommandPanelInputBar.CreateAddInputBar()));
+    var iconButton = InputBar.BtnSave as IconButton;
+    AddAssert("Is save", () => iconButton.Icon.Equals(FontAwesome.Solid.Save));
+}
+```
+
+This test verifies that the AddInputBar's button icon is the FontAwesome Save. What's wrong with this test? The problem is that iconButton is always null. This is because, notice, the AddStep() body is a anonymous function, and this function gets scheduled at a later time that osu!framework chooses. You can't just try and access InputBar.BtnSave immediately after adding a step like this. You should refactor this to something like this:
+
+```csharp
+[Test]
+public void CreateAddInputBar_EditInputBar_IsSave() {
+    AddStep("Create add input bar", () => Add(InputBar = CommandPanelInputBar.CreateAddInputBar()));
+    IconButton iconButton = null;
+    AddStep("Get icon button", () => iconButton = InputBar.BtnSave as IconButton);
+    AddAssert("Is save", () => iconButton.Icon.Equals(FontAwesome.Solid.Save));
+}
+```
+
+Or this:
+
+```csharp
+[Test]
+public void CreateAddInputBar_EditInputBar_IsSave() {
+    AddStep("Create add input bar", () => Add(InputBar = CommandPanelInputBar.CreateAddInputBar()));
+    AddAssert("Is save", () => (InputBar.BtnSave as IconButton).Icon.Equals(FontAwesome.Solid.Save));
+}
+```
 
 # Test Driven Development
 Refactoring
