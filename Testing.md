@@ -3,8 +3,11 @@ This page details how our testing framework is set up and suggests guidelines fo
 # Running Tests
 S2VX tests live inside the S2VX.Game.Tests project. You can run the tests by command line by using the `dotnet test` command either at the solution root or test project root.
 
-You can also run the tests in Visual Studio by using the Test Explorer (Ctrl+E, T).
+You can run the tests in Visual Studio by using the Test Explorer (Ctrl+E, T).
+![image](https://user-images.githubusercontent.com/3955187/106693057-879c6d00-658a-11eb-8075-e2a9ac73c512.png)
 
+You can also debug tests in Visual Studio by placing breakpoints in your code, right clicking a test, then selecting Debug.
+![image](https://user-images.githubusercontent.com/3955187/106693207-d5b17080-658a-11eb-806d-08791eb3af38.png)
 
 # HeadlessTests
 
