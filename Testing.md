@@ -12,13 +12,49 @@ In Visual Studio, you can also debug your code by placing breakpoints in your co
 ![image](https://user-images.githubusercontent.com/3955187/106693207-d5b17080-658a-11eb-806d-08791eb3af38.png)
 
 # HeadlessTests
-Headless tests are tests that use the NUnit hooks but do not use the osu!framework GUI. As we'll see, osu!framework has a nice visual testing GUI that lets you visually inspect and run tests. In contrast, headless tests merely run through code.
+Headless tests are tests that use the NUnit hooks but do not use the osu!framework GUI. As we'll see, osu!framework has a nice visual testing GUI that lets you visually inspect and run tests. In contrast, headless tests run strictly in code.
 
-You can read this simple [MSDN guide to NUnit] for a quick intro to NUnit and its syntax, followed by the [NUnit documentation](https://docs.nunit.org/articles/nunit/intro.html) for additional details. I'm not a NUnit expert by any means, nor do I expect us to be. I'll just present a simple snippet of one of our tests and briefly talk about its various parts:
+You can read this simple [MSDN guide to NUnit](https://docs.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-nunit) for a quick intro to NUnit and its syntax, followed by the [NUnit documentation](https://docs.nunit.org/articles/nunit/intro.html) for additional details. I'm not a NUnit expert by any means, nor do I expect us to be. I'll just present a simple snippet of one of our tests and briefly talk about its various parts:
 
+```csharp
+public class Validate_NoInputs {
+    private Result Result;
 
+    [SetUp]
+    public void SetUp() {
+        var result = ParameterValidator.Validate(null, "output.s2ry");
+        Result = result;
+    }
+
+    [Test]
+    public void IsNotSuccessful() =>
+        Assert.IsFalse(Result.IsSuccessful);
+
+    [Test]
+    public void HasErrorMessage() =>
+        Assert.AreEqual("2 or more inputs must be provided", Result.Message);
+}
+```
+
+This test verifies that if no input is provided to the Validate function, the result is not successful and has an error message. Each function marked with a [Test] attribute denotes a test case. When a test case is run, a new instance of the outer class (e.g. Validate_NoInputs) is created and executes that [Test] function. A function marked with the [SetUp] block automatically runs before each [Test] is executed. You could avoid [SetUp] and the class structure entirely and just have separate [Test] functions, but I think it's valuable to promote code reuse, group related code, and keep a single assert per test. Contrast above with the below:
+
+```csharp
+[Test]
+public void Validate_NoInputs_IsNotSuccessful() {
+    var result = ParameterValidator.Validate(null, "output.s2ry");
+    Assert.IsFalse(result.IsSuccessful);
+}
+
+[Test]
+public void Validate_NoInputs_HasErrorMessage() {
+    var result = ParameterValidator.Validate(null, "output.s2ry");
+    Assert.AreEqual("2 or more inputs must be provided", result.Message);
+}
+```
 
 # VisualTests
+osu!framework
+
 Link to osu framework wiki pages
 
 
