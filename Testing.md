@@ -125,7 +125,16 @@ We'll probably find that we have a lot of components that are way too big. I ima
 
 # Naming Convention
 
-Test cases should follow this naming scheme, broken up into 3 parts: Function_WithGivenConditions_ItHasACertainKindOfResult, for example, 
+Test cases should follow this naming scheme, broken up into 3 parts: FunctionToTest_ConditionsForTest_ExpectedResultFromTest, for example, Validate_ValidParameters_IsSuccessful and Validate_ValidParameters_HasEmptyMessage. If you're having trouble naming something, sometimes I add an implicit With and It in my head so it sounds like this: Validate_WithValidParameters_ItIsSuccessful. This naming can be rather verbose, but it clearly identifies what a test is doing and exactly what is expected. If this test fails, you can very quickly go to a corresponding function, understand the conditions it was ran, and what was supposed to happen.
+
+For Visual Tests, you need to provide a description for each step that is run. I've started this convention of just capitalizing the first character:
+
+```csharp
+AddStep("Create add input bar", () => Add(InputBar = CommandPanelInputBar.CreateAddInputBar()));
+AddStep("Focus start time input", () => InputManager.ChangeFocus(InputBar.TxtStartTime));
+AddStep("Press tab", () => InputManager.PressKey(Key.Tab));
+AddAssert("Shifts focus to next input", () => InputBar.TxtEndTime.HasFocus);
+```
 
 # Test Structure
 keep tests small
