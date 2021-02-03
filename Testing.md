@@ -53,7 +53,7 @@ public void Validate_NoInputs_HasErrorMessage() {
 ```
 
 # VisualTests
-osu!framework has a testing framework that presents a nice GUI for you to execute tests visually. Read their [Development and Testing wiki page](https://github.com/ppy/osu-framework/wiki/Development-and-Testing) for a short intro to some of its perks. When you run the S2VX.Game.Tests project, it brings up this view:
+osu!framework has a testing framework that presents a nice GUI for you to execute tests visually and test your Drawable components. Read their [Development and Testing wiki page](https://github.com/ppy/osu-framework/wiki/Development-and-Testing) for a short intro to some of its perks. When you run the S2VX.Game.Tests project, it brings up this view:
 
 ![image](https://user-images.githubusercontent.com/3955187/106696168-02688680-6591-11eb-80e7-68f6857acf44.png)
 
@@ -118,9 +118,14 @@ public void CreateAddInputBar_EditInputBar_IsSave() {
 ```
 
 # Test Driven Development
-Refactoring
+
+Following the spirit of Test Driven Development, we should try and prototype and write tests within the testing project first, then make changes in the main S2VX project. For the sake of making forward progress, I don't think we need to go through all our old code and write retroactive tests, just keep a testing spirit going forward and write tests for any new bugs and features. Inevitably, this will circle back to our old code.
+
+We'll probably find that we have a lot of components that are way too big. I imagine it will be hard to test some of our screens that have a ton of audio, story, UI, etc. dependencies. If we find areas like these, it's time to think about refactoring and breaking up these components to be reasonably testable.
 
 # Naming Convention
+
+Test cases should follow this naming scheme, broken up into 3 parts: Function_WithGivenConditions_ItHasACertainKindOfResult, for example, 
 
 # Test Structure
 keep tests small
