@@ -57,7 +57,9 @@ osu!framework has a testing framework that presents a nice GUI for you to execut
 
 ![image](https://user-images.githubusercontent.com/3955187/106696168-02688680-6591-11eb-80e7-68f6857acf44.png)
 
-The GUI should be pretty intuitive to use. You can run each test individually and at different speeds. Although I haven't had much luck with it, you can also take advantage of the dynamic compilation if you set up your environment correctly. The visual tests are written in a structure similar to the following:
+The GUI should be pretty intuitive to use. You can run each test individually and at different speeds. You can also take advantage of the dynamic compilation if you set up your environment correctly, although I haven't had much luck with this. 
+
+Each visual test is written in a structure similar to the following:
 
 ```csharp
 public class CommandPanelInputBarTests : S2VXTestScene {
@@ -73,7 +75,7 @@ public class CommandPanelInputBarTests : S2VXTestScene {
 }
 ```
 
-This test adds a CommandPanelInputBar into the testing container, selects the first input, tabs to the next input, and asserts that focus moves to the next input. Of important note, you must extend the test suite (CommandPanelInputBarTests) from S2VXTestScene for things to work properly. Each S2VXTestScene shows up as a new tab in the test GUI. The S2VXTestScene differs from the osu!framework default TestScene by constraining its content within a square shape. If you just used the normal TestScene, things would be stretched way too wide trying to fit a rectangle.
+This test adds a CommandPanelInputBar into the testing container, selects the first input, tabs to the next input, and asserts that focus moves to the next input. Of important note, you must extend the test suite (CommandPanelInputBarTests) from S2VXTestScene for things to work properly. Each S2VXTestScene shows up as a new tab in the test GUI. The S2VXTestScene differs from the osu!framework default TestScene by constraining its content within a square shape. If you just used the normal TestScene, things would be stretched way too wide trying to fit the rectangle view.
 
 Furthermore, the S2VXTestScene gives you several hooks into the osu!framework. This includes the InputManager, that allows you to manually enter key strokes and mouse actions, and AddStep/AddAssert, that execute testing steps. When writing visual tests, always try to use the AddStep/AddAssert for every section of your test case. This lets you carefully step through the test in the testing GUI, and, probably more importantly, can avoid some race conditions between the test execution and framework execution. Consider this example:
 
