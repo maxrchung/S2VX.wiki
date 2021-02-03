@@ -143,7 +143,7 @@ AddAssert("Shifts focus to next input", () => InputBar.TxtEndTime.HasFocus);
 
 # Test Structure
 
-Tests should be written as small and granular as possible. This will help us quickly identify the exact error. Each test should follow this pattern, in this order, only once: arrange, act, and assert. For example:
+Tests should be written as small and granular as possible. This will help us quickly identify the exact error when a test fails. Each test should follow this pattern, in this order, only once: arrange, act, and assert. For example:
 
 ```csharp
 // Arrange
