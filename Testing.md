@@ -23,10 +23,8 @@ public class Validate_NoInputs {
     private Result Result;
 
     [SetUp]
-    public void SetUp() {
-        var result = ParameterValidator.Validate(null, "output.s2ry");
-        Result = result;
-    }
+    public void SetUp() =>
+        Result = ParameterValidator.Validate(null, "output.s2ry");
 
     [Test]
     public void IsNotSuccessful() =>
@@ -195,10 +193,8 @@ public class Validate_NoInputs {
     private Result Result;
 
     [SetUp]
-    public void SetUp() {
-        var result = ParameterValidator.Validate(null, "output.s2ry");
-        Result = result;
-    }
+    public void SetUp() =>
+        Result  = ParameterValidator.Validate(null, "output.s2ry");
 
     [Test]
     public void IsNotSuccessful() =>
