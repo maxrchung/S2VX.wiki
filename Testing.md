@@ -79,9 +79,9 @@ public class CommandPanelInputBarTests : S2VXTestScene {
 }
 ```
 
-Of important note, you must extend the outside class (CommandPanelInputBarTests) from S2VXTestScene for things to work properly. Each S2VXTestScene shows up as a new tab in the test GUI. The S2VXTestScene differs from the osu!framework default TestScene by constraining its content within a square shape. If you just used the normal TestScene, things would be stretched way too wide trying to fit the rectangle view.
+Of important note, you must extend the outside class (CommandPanelInputBarTests) from S2VXTestScene for things to work properly. Each test scene shows up as a new tab in the test GUI. S2VXTestScene extends from the osu!framework's default TestScene and adds a bit of extra functionality by constraining its content within a square shape. If you just used the normal TestScene, things would be stretched too wide trying to fit the rectangle view.
 
-Furthermore, the S2VXTestScene gives you several hooks into the osu!framework. This includes the InputManager, that allows you to manually enter key strokes and mouse actions, and AddStep/AddAssert, that execute testing steps. When writing visual tests, always try to use the AddStep/AddAssert for every section of your test case. This lets you carefully step through the test in the testing GUI, and, probably more importantly, avoid some race conditions between the test execution and framework execution. Consider this example, this test verifies that the AddInputBar's button icon is the FontAwesome Save.
+Furthermore, the S2VXTestScene gives you several hooks into the osu!framework. This includes the InputManager, that allows you to manually enter key strokes and mouse actions, and AddStep/AddAssert, that execute testing steps. When writing visual tests, always try to use the AddStep/AddAssert for every section of your test case. This lets you carefully step through the test in the testing GUI, and, probably more importantly, ensure correct execution order for the test and framework. Consider this example, this test verifies that the AddInputBar's button icon is the FontAwesome Save.
 
 ```csharp
 private CommandPanelInputBar InputBar { get; set; }
