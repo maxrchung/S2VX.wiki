@@ -166,14 +166,9 @@ Taking our first example, you can refactor this block:
 
 ```csharp
 [Test]
-public void Validate_NoInputs_IsNotSuccessful() {
+public void Validate_NoInputs_HasError() {
     var result = ParameterValidator.Validate(null, "output.s2ry");
     Assert.IsFalse(result.IsSuccessful);
-}
-
-[Test]
-public void Validate_NoInputs_HasErrorMessage() {
-    var result = ParameterValidator.Validate(null, "output.s2ry");
     Assert.AreEqual("2 or more inputs must be provided", result.Message);
 }
 ```
@@ -191,4 +186,26 @@ public void Validate_NoInputs_IsNotSuccessful() =>
 [Test]
 public void Validate_NoInputs_HasErrorMessage() =>
     Assert.AreEqual("2 or more inputs must be provided", Validate_NoInputs().Message);
+```
+
+Or this:
+
+```csharp
+public class Validate_NoInputs {
+    private Result Result;
+
+    [SetUp]
+    public void SetUp() {
+        var result = ParameterValidator.Validate(null, "output.s2ry");
+        Result = result;
+    }
+
+    [Test]
+    public void IsNotSuccessful() =>
+        Assert.IsFalse(Result.IsSuccessful);
+
+    [Test]
+    public void HasErrorMessage() =>
+        Assert.AreEqual("2 or more inputs must be provided", Result.Message);
+}
 ```
