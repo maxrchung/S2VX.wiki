@@ -161,3 +161,34 @@ If you see a test with multiple arrange, act, and assert blocks, try rearranging
 
 # Single Assert Per Test
 Finally, this can be rather opinionated, but I believe to write a test and convey expectations as clearly as possible, there should only be one assert statement in the test case. Any shared code should be moved to a [SetUp] block or helper function. For Visual Tests, note that you can't create nested S2VXTestScene classes since only top level S2VXTestScenes show up in the test GUI.
+
+Taking our first example, you can refactor this block:
+
+```csharp
+[Test]
+public void Validate_NoInputs_IsNotSuccessful() {
+    var result = ParameterValidator.Validate(null, "output.s2ry");
+    Assert.IsFalse(result.IsSuccessful);
+}
+
+[Test]
+public void Validate_NoInputs_HasErrorMessage() {
+    var result = ParameterValidator.Validate(null, "output.s2ry");
+    Assert.AreEqual("2 or more inputs must be provided", result.Message);
+}
+```
+
+Into this:
+
+```csharp
+private Result Validate_NoInputs() =>
+    return ParameterValidator.Validate(null, "output.s2ry");
+
+[Test]
+public void Validate_NoInputs_IsNotSuccessful() =>
+    Assert.IsFalse(Validate_NoInputs().IsSuccessful);
+
+[Test]
+public void Validate_NoInputs_HasErrorMessage() =>
+    Assert.AreEqual("2 or more inputs must be provided", Validate_NoInputs().Message);
+```
