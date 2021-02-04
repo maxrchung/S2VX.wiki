@@ -194,7 +194,7 @@ public class Validate_NoInputs {
 
     [SetUp]
     public void SetUp() =>
-        Result  = ParameterValidator.Validate(null, "output.s2ry");
+        Result = ParameterValidator.Validate(null, "output.s2ry");
 
     [Test]
     public void IsNotSuccessful() =>
