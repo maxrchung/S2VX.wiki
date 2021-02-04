@@ -41,12 +41,12 @@ Most of the pull request rules should be enforced by the [validate-pull-requests
 
 ## Determining Release Version
 
-When we are incrementing the semantic version, we want to clearly define the differences between a patch, minor, and major change. The team will always decide and make a release issue together, so there's always a group discussion before making a type of release. Any edge cases or grey areas will be ironed out in this group discussion. Below are more general guidelines we can use to determine the release. 
-* A patch change is a bug fix, that is, a change that fixes the application to its intended functionality.
-* A minor change only contains backwards compatible features. By backwards compatible, we mean if the previous version of the game has the same `scoring, story format, and gameplay` functionality.
-* A major change contains any breaking (backwards incompatible) changes.
+When we are incrementing the semantic version, we want to clearly define the differences between a major, minor, and patch change. The team will always decide and make a release issue together, so there's always a group discussion before making a type of release. Any edge cases or grey areas will be ironed out in this group discussion. Below are more general guidelines we can use to determine the release.
+* A major change contains any breaking (backwards incompatible) changes. By breaking, we mean if the new version of the game has different `scoring, story format, or gameplay` functionality.
+* A minor change only contains backwards compatible features and/or bug fixes.
+* A patch change only contains bug fixes, that is, changes that fixes the application to its intended functionality.
 
 A few examples:
 * We add a new kind of note into the story. This is a major change because we modify the story format and change gameplay.
 * We change the default value of the Grid Alpha. Since this is a change that affects all existing maps, I would lean towards making this a major change as it could affect visual gameplay. I'd only lower this to a minor or patch if we make a very slight adjustment to change the alpha to our originally intended value.
-* We add support for viewing camera commands in the editor. Since this does not affect gameplay and is a quality of life editor improvement, this would be classified as a minor change. As of now, I don't plan to factor editor changes into backwards compatibility.
+* We add support for viewing camera commands in the editor. Since this new functionality is a quality of life editor improvement and does not affect gameplay, this would be classified as a minor change. As of now, I don't plan to factor editor changes into backwards compatibility.
