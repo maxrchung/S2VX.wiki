@@ -94,7 +94,7 @@ public void CreateAddInputBar_EditInputBar_IsSave() {
 }
 ```
 
-What's wrong with this test? The problem is that iconButton is always null. This is because, notice, the AddStep() body is a anonymous function, and this function gets scheduled at a later time that osu!framework chooses. You can't just try and access InputBar.BtnSave immediately after adding a step like this. You should refactor this to something like this:
+There's an issue with this test. The problem when you run this is that iconButton is always null. This is because, notice, the AddStep() parameters take in an anonymous function. This function isn't executed immediately. It gets scheduled at a later time when osu!framework is ready. As a result, InputBar is null when you try and access it since the previous step hasn't run yet. You should refactor this to something like this:
 
 ```csharp
 private CommandPanelInputBar InputBar { get; set; }
@@ -128,7 +128,7 @@ We'll probably find that we have a lot of components that are way too big. I ima
 
 # Naming Convention
 
-Test cases should follow this naming scheme, broken up into 3 parts: FunctionToTest_ConditionsForTest_ExpectedResultFromTest, for example, Validate_ValidParameters_IsSuccessful and Validate_ValidParameters_HasEmptyMessage. If you're having trouble naming something, this might help: sometimes I add an implicit With and It in my head so it sounds like this: Validate_WithValidParameters_ItIsSuccessful. 
+Test cases should follow this naming scheme, broken up into 3 parts: FunctionToTest_ConditionsForTest_ExpectedResultFromTest, for example, Validate_ValidParameters_IsSuccessful and Validate_ValidParameters_HasEmptyMessage. If you're having trouble naming something, try adding an implicit With and It in your head so it sounds like this: Validate_WithValidParameters_ItIsSuccessful. 
 
 This naming can be rather verbose, but it clearly identifies what a test is doing and exactly what is expected. If this test fails, you can very quickly go to the corresponding function, understand the conditions it was ran, and what was supposed to happen.
 
@@ -157,5 +157,7 @@ AddStep("Press tab", () => InputManager.PressKey(Key.Tab));
 AddAssert("Shifts focus to next input", () => InputBar.TxtEndTime.HasFocus);
 ```
 
+If you see a test with multiple arrange, act, and assert blocks, try rearranging it or split it off into separate tests.
+
 # Single Assert Per Test
-Finally, this can be rather opinionated, but I believe to write a test and convey expectations as clearly as possible, there should only be one assert statement in the test case. Any shared code should be moved to a [SetUp] block or function. For Visual Tests, note that you can't create nested test classes since only top level S2VXTestScenes show up in the test GUI.
+Finally, this can be rather opinionated, but I believe to write a test and convey expectations as clearly as possible, there should only be one assert statement in the test case. Any shared code should be moved to a [SetUp] block or helper function. For Visual Tests, note that you can't create nested S2VXTestScene classes since only top level S2VXTestScenes show up in the test GUI.
