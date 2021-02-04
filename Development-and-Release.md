@@ -49,4 +49,4 @@ When we are incrementing the semantic version, we want to clearly define the dif
 A few examples:
 * We add a new kind of note into the story. This is a major change because we modify the story format and change gameplay.
 * We change the default value of the Grid Alpha. Since this is a change that affects all existing maps, I would lean towards making this a major change as it could affect visual gameplay. I'd only lower this to a minor or patch if we make a very slight adjustment to change the alpha to our originally intended value.
-* We add support for viewing camera commands in the editor. Since this new functionality is a quality of life editor improvement and does not affect gameplay, this would be classified as a minor change. As of now, I don't plan to factor editor changes into backwards compatibility.
+* We add support for viewing camera commands in the editor. Since this new functionality is a quality of life editor improvement and does not affect gameplay, this would be classified as a minor change.
