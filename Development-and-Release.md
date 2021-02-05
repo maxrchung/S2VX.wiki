@@ -33,7 +33,7 @@ Periodically, we want to publish a new [GitHub release](https://github.com/maxrc
 3. If applicable, add the issue to a milestone.
 4. Create a pull request from master to release. The pull request name can be flexible as long as it starts with "Release", e.g. "Release for [some milestone]" or "Release [#.#.#]" or "Release [current date]".
 5. Add "Closed #[Issue name]" in the pull request description.
-6. Add a major, minor, or patch label to increment the appropriate [Semantic Version](https://semver.org/). In our case, a major change represents any breaking change, a minor change represents a backwards compatible feature change, and a patch change represents a backwards compatible bug fix. See [Determining Release Version](#Determining-Release-Version) for more details.
+6. Add a label to increment the appropriate [Semantic Version](https://semver.org/). In our case, a major (breaking) change represents any breaking change, a minor (feature) change represents a backwards compatible feature change, and a patch (bug, BIGBUG) change represents a backwards compatible bug fix. See [Determining Release Version](#Determining-Release-Version) for more details.
 7. Get 2 approvals from the other developers.
 8. Merge change.
 
@@ -41,7 +41,7 @@ Most of the pull request rules should be enforced by the [validate-pull-requests
 
 ## Determining Release Version
 
-When we are incrementing the semantic version in a release, we want to clearly define the differences between a major, minor, and patch change. The team will always decide and make a release issue together, so there's always a group discussion before making a type of release. Any edge cases or grey areas will be ironed out in this group discussion. Below are general guidelines we can use to determine what release label to use.
+When we are incrementing the semantic version in a release, we want to clearly define the differences between a major (breaking), minor (feature), and patch (bug, BIGBUG) change. The team will always decide and make a release issue together, so there's always a group discussion before making a type of release. Any edge cases or grey areas will be ironed out in this group discussion. Below are general guidelines we can use to determine what release label to use.
 * Major contains any breaking (backwards incompatible) changes. By breaking, we mean if the new version of the game has different `scoring, story format, or gameplay` functionality. Major can also contain minor and patch changes.
 * Minor only contains backwards compatible features and patch changes.
 * Patch only contains bug fixes, that is, changes that fixes the application to its intended functionality.
