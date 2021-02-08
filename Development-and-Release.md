@@ -18,11 +18,15 @@ Adding new functionality follows these steps:
 5. Create a feature branch that is branched off of master with the same name as the issue. Name the branch a reasonably short title. Change the issue title if you have to.
 6. Make changes and push to the feature branch.
 7. When ready, create a pull request from the feature branch to master.
-8. Add "Closed #[Issue number] " in the pull request description. Note the space after the number. Also add any relevant notes that would be useful to a reviewer.
+8. Add "Closes #[Issue number] " in the pull request description. Note the space after the number. Also add any relevant notes that would be useful to a reviewer. Note that this step is required even though this will not close the issue automatically due to a step in our workflow check (Github only closes issues when merges target the default branch).
 9. Add a feature, bug, or BIGBUG label to the pull request depending if, respectively, the change is adding new functionality, fixing existing functionality, or fixing a catastrophic game crashing issue. These labels are used to categorize changes in the release notes.
 10. Get 2 approvals from the other developers.
 11. Merge change.
 12. Verify that the feature branch is deleted.
+13. After Release has been made, close the pull request with a comment to the release page.
+![image](https://user-images.githubusercontent.com/12549910/107185989-4ba54580-6998-11eb-9280-3b650f8cde0b.png)
+![image](https://user-images.githubusercontent.com/12549910/107184623-cae54a00-6995-11eb-9441-d53db3ad274e.png)
+
 
 # Releases
 
