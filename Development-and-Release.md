@@ -33,7 +33,7 @@ Periodically, we want to publish a new [GitHub release](https://github.com/maxrc
 2. Flesh out the issue description with a proper "As a [certain person], I want to [do something], so that [we get a certain result]." structure. This may not exactly make sense for a release, but it helps provide some context, e.g. if this release is for a milestone or a bug fix.
 3. If applicable, add the issue to a milestone.
 4. Create a pull request from master to release. The pull request name can be flexible as long as it starts with "Release", e.g. "Release for [some milestone]" or "Release [#.#.#]" or "Release [current date]".
-5. Add "Closes #[Issue name]" in the pull request description.  Note that this step is required even though this will not close the issue automatically due to a step in our workflow check (Github only closes issues when merges target the default branch).
+5. Add "Closes #[Issue name]" in the pull request description.  Note that this step is required even though this will not close the issue automatically due to a step in our workflow check [(Github only closes issues when merges target the default branch)](https://stackoverflow.com/questions/14154054/closing-a-github-issue-while-on-a-different-branch).
 6. Add a label to increment the appropriate [Semantic Version](https://semver.org/). In our case, a major (breaking) change represents any breaking change, a minor (feature) change represents a backwards compatible feature change, and a patch (bug, BIGBUG) change represents a backwards compatible bug fix. See [Determining Release Version](#Determining-Release-Version) for more details.
 7. Get 2 approvals from the other developers.
 8. Merge change.
