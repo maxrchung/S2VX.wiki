@@ -42,9 +42,9 @@ Most of the pull request rules should be enforced by the [validate-pull-requests
 ## Determining Release Version
 
 When we are incrementing the semantic version in a release, we want to clearly define the differences between a major (breaking), minor (feature), and patch (bug, BIGBUG) change. The team will always decide and make a release issue together, so there's always a group discussion before making a type of release. Any edge cases or grey areas will be ironed out in this group discussion. Below are general guidelines we can use to determine what release label to use.
-* Major contains any breaking (backwards incompatible) changes. By breaking, we mean if the new version of the game has different `scoring, story format, or gameplay` functionality. Major can also contain minor and patch changes.
-* Minor only contains backwards compatible features and patch changes.
-* Patch only contains bug fixes, that is, changes that fixes the application to its intended functionality.
+* Major (breaking label) contains any breaking (backwards incompatible) changes. By breaking, we mean if the new version of the game has different `scoring, story format, or gameplay` functionality. Major can also contain minor and patch changes.
+* Minor (feature label) only contains backwards compatible features and patch changes.
+* Patch (bug or BIGBUG label) only contains bug fixes, that is, changes that fixes the application to its intended functionality.
 
 A few examples:
 * We add a new kind of note into the story. This is a major change because we modify the story format and change gameplay.
