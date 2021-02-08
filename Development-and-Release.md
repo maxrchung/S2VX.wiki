@@ -18,14 +18,11 @@ Adding new functionality follows these steps:
 5. Create a feature branch that is branched off of master with the same name as the issue. Name the branch a reasonably short title. Change the issue title if you have to.
 6. Make changes and push to the feature branch.
 7. When ready, create a pull request from the feature branch to master.
-8. Add "Closes #[Issue number] " in the pull request description. Note the space after the number. Also add any relevant notes that would be useful to a reviewer. Note that this step is required even though this will not close the issue automatically due to a step in our workflow check (Github only closes issues when merges target the default branch).
+8. Add "Closes #[Issue number] " in the pull request description. Note the space after the number. Also add any relevant notes that would be useful to a reviewer.
 9. Add a feature, bug, or BIGBUG label to the pull request depending if, respectively, the change is adding new functionality, fixing existing functionality, or fixing a catastrophic game crashing issue. These labels are used to categorize changes in the release notes.
 10. Get 2 approvals from the other developers.
 11. Merge change.
 12. Verify that the feature branch is deleted.
-13. After Release has been made, close the pull request with a comment to the release page.
-![image](https://user-images.githubusercontent.com/12549910/107185989-4ba54580-6998-11eb-9280-3b650f8cde0b.png)
-![image](https://user-images.githubusercontent.com/12549910/107184623-cae54a00-6995-11eb-9441-d53db3ad274e.png)
 
 
 # Releases
@@ -36,10 +33,13 @@ Periodically, we want to publish a new [GitHub release](https://github.com/maxrc
 2. Flesh out the issue description with a proper "As a [certain person], I want to [do something], so that [we get a certain result]." structure. This may not exactly make sense for a release, but it helps provide some context, e.g. if this release is for a milestone or a bug fix.
 3. If applicable, add the issue to a milestone.
 4. Create a pull request from master to release. The pull request name can be flexible as long as it starts with "Release", e.g. "Release for [some milestone]" or "Release [#.#.#]" or "Release [current date]".
-5. Add "Closed #[Issue name]" in the pull request description.
+5. Add "Closes #[Issue name]" in the pull request description.  Note that this step is required even though this will not close the issue automatically due to a step in our workflow check (Github only closes issues when merges target the default branch).
 6. Add a label to increment the appropriate [Semantic Version](https://semver.org/). In our case, a major (breaking) change represents any breaking change, a minor (feature) change represents a backwards compatible feature change, and a patch (bug, BIGBUG) change represents a backwards compatible bug fix. See [Determining Release Version](#Determining-Release-Version) for more details.
 7. Get 2 approvals from the other developers.
 8. Merge change.
+9. After Release has been made, manually close the pull request with a comment to the release page.
+![image](https://user-images.githubusercontent.com/12549910/107185989-4ba54580-6998-11eb-9280-3b650f8cde0b.png)
+![image](https://user-images.githubusercontent.com/12549910/107184623-cae54a00-6995-11eb-9441-d53db3ad274e.png)
 
 Most of the pull request rules should be enforced by the [validate-pull-requests](https://github.com/maxrchung/S2VX/blob/master/.github/workflows/validate-pull-request.yml) workflow, so if you read and fix the pipeline errors you should be able to resolve any problems.
 
