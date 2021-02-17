@@ -92,7 +92,7 @@ public void CreateAddInputBar_EditInputBar_IsSave() {
 }
 ```
 
-There's an issue with this test. The problem when you run this is that iconButton is always null. This is because, notice, the AddStep() parameters take in an anonymous function. This function isn't executed immediately. It gets scheduled at a later time when osu!framework is ready. As a result, InputBar is null when you try and access it since the previous step hasn't run yet. You should refactor this to something like this:
+There's an issue with this test. The problem when you run this is that iconButton is always null. This is because, notice, the AddStep() parameters take in an anonymous function. This function isn't executed immediately. It gets scheduled at a later time when osu!framework is ready. As a result, InputBar is null when you try and access it since the first step hasn't run yet. You should refactor this to something like this:
 
 ```csharp
 private CommandPanelInputBar InputBar { get; set; }
