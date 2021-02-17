@@ -36,7 +36,7 @@ public class Validate_NoInputs {
 }
 ```
 
-Each function marked with a [Test] attribute denotes a test case. When a test case is run, a new instance of the outer class (e.g. Validate_NoInputs) is created and executes that [Test] function. A function marked with the [SetUp] block automatically runs before each [Test] is executed. You could avoid [SetUp] and the class structure entirely and just have separate [Test] functions, but I think it's valuable to promote code reuse, group related code, and keep a single assert per test. Contrast the above with this:
+NUnit first instantiates an instance of the outer test class (e.g. Validate_NoInputs). Then, each function marked with a [Test] attribute is executed by NUnit. If there is a function marked with the [SetUp] attribute, it is run right before every [Test] execution. You can avoid [SetUp] and the class structure entirely and just have separate [Test] functions, but I think it's valuable to promote code reuse, group related code, and keep a single assert per test. Contrast the above with this:
 
 ```csharp
 [Test]
