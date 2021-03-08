@@ -6,4 +6,4 @@ An early release will be penalized, but a late release will not.
 Note that in the diagram below, the "Release" referred to in the penalty descriptions applies only to Releases in the "During" state. 
 
 ![image](https://user-images.githubusercontent.com/12549910/109913187-559e2980-7c62-11eb-960d-c4f1ce4bd09e.png)
-
+[Click to download this image as an Excalidraw json](https://github.com/maxrchung/S2VX/files/6098998/hold_note_scoring.txt) (Rename extension to .excalidraw to import to [Excalidraw](https://excalidraw.com/) for editing)
