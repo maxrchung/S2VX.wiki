@@ -11,3 +11,134 @@ Note that in the diagram below, the "Release" referred to in the penalty descrip
 # Score Window
 
 ![image](https://user-images.githubusercontent.com/3955187/110575086-321c2880-8113-11eb-92f4-68a5e3ab48ee.png)
+
+# Pseudo code developer notes
+
+```
+Score calculation with the score window
+Coloring the cursor
+Hit sounds
+
+ScoreInfo = ScoreProcessor?
+Drawable of ScoreInfo that shows score, following osu!
+
+class Notes {
+    [Cached]
+    ScoreProcessor Processor;
+    
+    List<Notes> Notes;
+
+    void Update() {
+        for note in Notes {
+            note.UpdateNote();
+        }
+    }
+}
+
+
+// Focus on color and position
+class Note { 
+    [Resolved]
+    ScoreProcessor Processor;
+    
+    // Flags for keep tracking if score was processed
+    // Note will set the flags
+    // Processor will check the flags
+    isProcessed
+
+    void OnPress() {
+        Processor.Process(this);
+        remove note
+    }
+
+    void UpdateNote() {
+        Update color   
+        Update position
+
+        if note is after end (HitTime + FadeOutTime)
+            Processor.Process(this);
+            remove note
+    }
+}
+
+// Calculate score, update the cursor, play hit sound
+class ScoreProcessor : Drawable {
+    [Resolved]
+    Cursor
+
+    [Resolved]
+    ScoreInfo
+
+    [Resolved]
+    AudioManager
+
+    const ScoreWindow { get; set; } // Set by command
+    const MissThreshold = ScoreWindow / 2
+
+    void Process(Note) {
+        if (Note.isProcessed) return;
+
+        if within score window
+            calculate score from Note's hit time
+            update score info
+
+            color cursor depending on window divisions
+
+            if at miss division
+                play miss
+            else
+                play hit
+    }
+
+    // Basically move UpdateScore here
+    void Process(HoldNote) {
+        if before hold note hit time
+            calculate score from Note's hit time
+            update score info
+
+            color cursor depending on window divisions
+
+            if at miss division
+                play miss
+            else
+                play hit
+    }
+}
+
+
+class HoldNote {
+    [Resolved]
+    ScoreProcessor Processor;
+
+    public HoldNoteState State { get; private set; } = HoldNoteState.NotVisible;
+    private Action LastAction { get; set; } = Action.None;
+    private bool HasBeenPressedInHitWindow { get; set; } // If multiple presses come within HitWindow, we penalize only the first press
+    private double LastReleaseDuringTime { get; set; }  // Holds the last time of a ReleaseDuring
+    private bool EndTimeHasBeenScored { get; set; } // Process only first UpdateScore() called in VisibleAfter
+    private double TotalScore { get; set; }
+    private int InputsBeingHeld { get; set; }
+    private bool IsBeingHeld() => InputsBeingHeld > 0;
+
+    void OnPress() {
+        Processor.Process(this);
+
+        if within hold
+            calculate score since hit time OR calculate score since last release
+
+
+    }
+
+    void OnRelease() {
+
+    }
+
+    void UpdateNote() {
+        Update color   
+        Update position
+
+        if at end of hold
+            play hit
+            mark for deletion
+    }
+}
+```
