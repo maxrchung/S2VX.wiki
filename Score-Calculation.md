@@ -11,9 +11,9 @@ Note that in the diagram below, the "Release" referred to in the penalty descrip
 
 # Score Window
 
-![image](https://user-images.githubusercontent.com/12549910/113089840-582a6b00-919d-11eb-82c0-fa9ab7c10616.png)
+![image](https://user-images.githubusercontent.com/12549910/113377662-cbf97e80-9329-11eb-8fa6-d945c63aa43d.png)
 
-[Click to download this image as an Excalidraw json](https://github.com/maxrchung/S2VX/files/6233736/score_window.txt) (Rename extension to .excalidraw to import to [Excalidraw](https://excalidraw.com/) for editing)
+[Click to download this image as an Excalidraw json](https://github.com/maxrchung/S2VX/files/6247547/score_window.txt) (Rename extension to .excalidraw to import to [Excalidraw](https://excalidraw.com/) for editing)
 
 # Pseudo code developer notes
 
