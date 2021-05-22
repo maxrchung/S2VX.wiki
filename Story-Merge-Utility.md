@@ -8,12 +8,6 @@
 cd StoryMerge
 ```
 
-3. Rebuild the project.
-
-```bash
-dotnet build
-```
-
 3. Use dotnet run to execute the CLI tool.
 
 ```bash
