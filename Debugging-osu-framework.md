@@ -11,4 +11,4 @@ Now, when you open up the `S2VX.sln`, you should see `osu.Framework` loaded in t
 
 ![image](https://user-images.githubusercontent.com/3955187/119444280-cee86e00-bcdf-11eb-9731-2317e2c01836.png)
 
-Any breakpoints you set within the `osu.Framework` project should now be hit.
+Any breakpoints you set within the `osu.Framework` project can be hit.
