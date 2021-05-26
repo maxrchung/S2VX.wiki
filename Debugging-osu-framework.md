@@ -7,7 +7,7 @@ cd "C:\Users\Wax Chug da Gwad\Desktop\S2VX" # or wherever your S2VX project is c
 git submodule update --init --recursive
 ```
 
-Now, when you open up the `S2VX.sln`, you should see `osu.Framework` in the Solution Explorer.
+Now, when you open up the `S2VX.sln`, you should see `osu.Framework` loaded in the Solution Explorer.
 
 ![image](https://user-images.githubusercontent.com/3955187/119444280-cee86e00-bcdf-11eb-9731-2317e2c01836.png)
 
