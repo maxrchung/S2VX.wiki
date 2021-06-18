@@ -1,6 +1,6 @@
 I've set up our project to include `ppy/osu-framework` as a [git submodule](https://www.google.com/search?q=git%20submodule). A submodule is basically like a reference to another repository. With this reference, `ppy/osu-framework` essentially gets cloned within our S2VX project, and we can update it like another git repository
 
-When you initially clone S2VX, you may have an empty osu-framework folder inside of your S2VX root. You will need to tell git to specifically initialize and setup the submodule repository:
+When you initially clone S2VX, you may have an empty osu-framework folder inside of your S2VX root. You will need to tell git to specifically initialize and set up the submodule repository:
 
 ```bash
 cd "C:\Users\Wax Chug da Gwad\Desktop\S2VX" # or wherever your S2VX project is cloned
