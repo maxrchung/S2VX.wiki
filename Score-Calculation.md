@@ -23,9 +23,9 @@ Note that in the diagram below, the "Release" referred to in the penalty descrip
 | 100%                                     | No         | A     |
 | >=95%                                    | Yes        | S     |
 | >=95%                                    | No         | A     |
-| >=90%                                    | Yes or No  | A     |
-| >=80%                                    | Yes or No  | B     |
-| >=70%                                    | Yes or No  | C     |
-| >=60%                                    | Yes or No  | D     |
-| >=50%                                    | Yes or No  | E     |
-| <50%                                     | Yes or No  | F     |
+| >=90%                                    | -          | A     |
+| >=80%                                    | -          | B     |
+| >=70%                                    | -          | C     |
+| >=60%                                    | -          | D     |
+| >=50%                                    | -          | E     |
+| <50%                                     | -          | F     |
