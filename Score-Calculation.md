@@ -17,38 +17,15 @@ Note that in the diagram below, the "Release" referred to in the penalty descrip
 
 # Score Grade Calculation
 
-if (accuracy == 1 && isFullCombo) {
-                Grade = "S";
-                IsSquared = true;
-            } else if (accuracy >= 0.95 && isFullCombo) {
-                Grade = "S";
-            } else if (accuracy >= 0.9) {
-                Grade = "A";
-            } else if (accuracy >= 0.8) {
-                Grade = "B";
-            } else if (accuracy >= 0.7) {
-                Grade = "C";
-            } else if (accuracy >= 0.6) {
-                Grade = "D";
-            } else if (accuracy >= 0.5) {
-                Grade = "E";
-            }
-
 | Accuracy (Perfect Scores / Total Scores) | Full Combo | Grade |
 |------------------------------------------|------------|-------|
 | 100%                                     | Yes        | S2    |
 | 100%                                     | No         | A     |
 | >=95%                                    | Yes        | S     |
-| >=95%                                    | Yes or No  | A     |
-| >=95%                                    | Yes or No  | A     |
-| >=95%                                    | Yes or No  | A     |
-| >=95%                                    | Yes or No  | A     |
-| >=95%                                    | Yes or No  | A     |
-| >=95%                                    | Yes or No  | A     |
-| >=95%                                    | Yes or No  | A     |
-| >=90%                                    | No         | A     |
-| >=80%                                    | No         | A     |
-| >=70%                                    | No         | A     |
-| >=60%                                    | No         | A     |
-| >=50%                                    | No         | A     |
-| >=40%                                    | No         | A     |
+| >=95%                                    | No         | A     |
+| >=90%                                    | Yes or No  | A     |
+| >=80%                                    | Yes or No  | B     |
+| >=70%                                    | Yes or No  | C     |
+| >=60%                                    | Yes or No  | D     |
+| >=50%                                    | Yes or No  | E     |
+| <50%                                     | Yes or No  | F     |
