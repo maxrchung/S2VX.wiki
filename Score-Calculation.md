@@ -1,5 +1,6 @@
 # Hold Note Calculation
 
+- As of 2021/08/11 we are adding logic where if the mouse is not at a hold note's end coordinates at the end time, then a Missthreshold score is added
 - Key presses outside of the MissThreshold (too early) will be ignored. At this time there is no indication to the user that this has happened.
 - An early release will be penalized, but a late release will not.
 - In the diagram below, the "Release" referred to in the penalty descriptions applies only to Releases in the "During" state. 
