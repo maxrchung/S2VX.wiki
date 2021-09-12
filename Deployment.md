@@ -1,7 +1,5 @@
 This page describes how I've set up our deployment architecture using containers and AWS.
 
-* ECS - cluster, task, service, Fargate
-* Load balancer - routing, TLS, domain
-* Docker - Dockerfile, DockerHub
-* Terraform - templates, s3, commands
-* GitHub Actions
+Initially I looked into Kubernetes since I wanted to get more experience with it. However, since our website is just a static page, running some kind of container orchestration is kind of overkill. I looked through some options and chose [AWS Amplify](https://aws.amazon.com/amplify/) for a simple hosting and continuous deployment process. Essentially, we give Amplify some basic configurations telling it where to find our repo and how to build the project. Amplify takes it from there and builds, publishes, hosts all the static files we need. Yeah, and I just chose AWS to get more experience with it for work.
+
+I may revisit Kubernetes and container orchestration down the line. I'm probably going to try using Amazon ECS for some other projects, namely to migrate my THRUSTIN and Functional Vote backends.
