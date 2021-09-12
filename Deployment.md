@@ -1,6 +1,6 @@
-This page describes how I've set up our deployment architecture using AWS.
+This page describes how I've set up our deployment architecture.
 
-# Choosing AWS Amplify
+# AWS Amplify
 
 Initially I looked into Kubernetes since I wanted to get more experience with it. However, since our website is just a static page, running some kind of container orchestration is pretty overkill. I may revisit some other container orchestration solutions down the line, probably something like Amazon ECS to migrate THRUSTIN and Functional Vote backends.
 
