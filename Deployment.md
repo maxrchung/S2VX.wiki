@@ -8,7 +8,7 @@ I looked through some static host options and chose [AWS Amplify](https://aws.am
 
 # Build configurations
 
-To tell Amplify how to build our project, we write some configurations in a amplify.yml file that sits at the root of the S2VX project. I followed a guide to get most of this down:
+To tell Amplify how to build our project, we write some configurations in an amplify.yml file that sits at the root of the S2VX project. I followed a guide to get most of this down:
 
 ```yaml  
 # https://swimburger.net/blog/dotnet/how-to-deploy-blazor-webassembly-to-aws-amplify
