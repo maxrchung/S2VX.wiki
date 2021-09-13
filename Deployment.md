@@ -37,10 +37,10 @@ applications:
 What this essentially does is go into the S2VX.Web subfolder, install .NET to the container, publish the Blazor project static files, and indicate to Amplify where those published files are. Amplify will then host those published files so that they're publicly accessible.
 
 # SSL
-I believe Amazon can automatically create and configure a certificate on our behalf. I'm pretty sure this is all free and also hassle free - we don't have to muck around with any configurations like we do with Let's Encrypt.
+Amazon automatically creates and configures an SSL/TLS certificate on our behalf. I'm pretty sure this is all free and also hassle free - we don't have to muck around with any configurations like we do with Let's Encrypt.
 
 # Domain name
-I bought the s2vx.com domain a while ago through GoDaddy. I have the option to connect GoDaddy to Amplify's deployed endpoint using CNAME records, but I think the configurations would be much more streamlined if I transferred the GoDaddy registration to Route 53 (Amazon's DNS service). So that's what I'm doing right now. After that, it's just a simple 1-step click I think to connect Amplify to Route 53.
+I bought the s2vx.com domain a while ago through GoDaddy. I do have the option to connect GoDaddy to Amplify's endpoint using CNAME records, but I think the configurations would be easier and more streamlined if I just transferred the GoDaddy registration to Route 53 (Amazon's DNS service) instead. So that's what I did, and it's just a simple 1-step click to connect s2vx.com to Amplify now.
 
 # CloudFormation
 WIP
