@@ -42,7 +42,7 @@ Amazon automatically creates and configures an SSL/TLS certificate on our behalf
 # Domain name
 I bought the s2vx.com domain a while ago through GoDaddy. I do have the option to connect GoDaddy to Amplify's endpoint using CNAME records, but I think the configurations would be easier and more streamlined if I just transferred the GoDaddy registration to Route 53 (Amazon's DNS service) instead. So that's what I did, and it's just a simple 1-step click to connect s2vx.com to Amplify now.
 
-# CloudFormation
+# CDK
 WIP
 
 # Pipeline
