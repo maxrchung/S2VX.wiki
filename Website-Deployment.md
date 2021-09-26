@@ -49,6 +49,8 @@ why can't you register a domain through CDK? because registering a domain requir
 
 dotnet build
 
+cdk diff
+
 cdk synth
 
 cdk deploy
