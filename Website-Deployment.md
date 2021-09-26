@@ -45,5 +45,14 @@ I bought the s2vx.com domain a while ago through GoDaddy. I do have the option t
 # CDK
 WIP
 
+dotnet build
+
+cdk synth
+
+cdk deploy
+
+cdk destroy
+- Make sure to clear out webhooks on GitHub repo
+
 # Pipeline
 WIP
