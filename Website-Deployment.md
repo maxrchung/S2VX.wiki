@@ -64,7 +64,7 @@ public class S2VXStack : Stack {
         });
 
         // Links our s2vx.com domain to the repository branch
-        var branch = app.AddBranch("master");
+        var branch = app.AddBranch("release");
         var domain = app.AddDomain("s2vx.com");
         domain.MapRoot(branch);
     }
@@ -77,7 +77,7 @@ I think it's pretty self explanatory, but basically it's just a few configuratio
 "app": "dotnet run -p S2VX.Deploy/S2VX.Deploy.csproj",
 ```
 
-After we install the CDK CLI, we can now run some CDK commands to execute our deploy. We can run these locally on our machines, but in the next section of this wiki, I'll show how we can hook this up with GitHub actions to run this automatically for new changes.
+After we install the CDK CLI, we can now run some CDK commands to execute our deploy. We can run these locally on our machines, but in the next section of this wiki, I'll show how we can hook this up with GitHub actions to run this automatically for new releases.
 
 * `cdk synth` Compiles our CDK code into a template file. This checks for any errors and makes sure everything is good for deployment.
 * `cdk diff` Run this to see the changes with our synthesized template and what's currently deployed.
@@ -95,7 +95,7 @@ There are some domain configurations you can control through CDK, for example ho
 
 # Pipeline
 
-In this step, we're going to hook up the CDK tool to our GitHub actions so that whenever we get a new change on our master branch, we'll deploy new website changes. This should be relatively straightforward, though I don't really have the full capability to test this because the master branch isn't ready yet.
+In this step, we're going to hook up the CDK tool to our GitHub actions so that whenever we get a new change on our release branch, we'll deploy new website changes. This should be relatively straightforward, though I don't really have the full capability to test this because the release branch isn't ready yet.
 
 Here's the main snippet we're going to add to our GitHub action YAML to enable the CDK behavior, using [this GitHub action](https://github.com/two4suited/aws-cdk-dotnet-github-action):
 
