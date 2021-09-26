@@ -89,9 +89,26 @@ After we install the CDK CLI, we can now run some CDK commands to execute our de
 
 ![image](https://user-images.githubusercontent.com/3955187/134795384-23cf46de-3925-4fca-bde3-00550fe0b8e6.png)
 
-One question that I had was - Can we manage our domain name through CDK as well? And the answer I found was not really, and I wouldn't recommend it. Some domain related things can't be done through CDK. For instance, you can't register a domain through CDK. This is because registering a domain requires a 12 month commitment from the registrar, so registration is not a resource that can be frequently brought up and down like other AWS services. You're pretty much stuck with clicking through the console to register domains. Here's a post with more details: https://stackoverflow.com/a/60594553/13183186
+One question that I had was - Can we manage our domain name through CDK as well? And the answer I found was not really, and I wouldn't recommend it. Some domain related things can't be done through CDK. For instance, you can't register a domain through CDK. This is because registering a domain requires a 12 month commitment from the registrar, so registration is not a resource that can be frequently brought up and down like other AWS services. You're pretty much stuck with clicking through the console to register domains. Here's [a post](https://stackoverflow.com/a/60594553/13183186) with more details.
 
-There are some domain configurations you can control through CDK, for example Hosted Zones. Hosted Zones are like DNS record sets. They contain a number of DNS records that allow you to to configure a domain's DNS rules. However, I've found through some testing that bringing up and down Hosted Zones with CDK is not a fun time. Each time you create a new zone, it seems like there are new name server configurations that are different for that zone. You'll have to manually go into your domain registration options to correct name servers, in addition to wait around for like up to 48 hours for changes to propagate. For more details: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-domain-unavailable.html
+There are some domain configurations you can control through CDK, for example Hosted Zones. Hosted Zones are like DNS record sets. They contain a number of DNS records that allow you to to configure a domain's DNS rules. However, I've found through some testing that bringing up and down Hosted Zones with CDK is not a fun time. Each time you create a new zone, it seems like there are new name server configurations that are different for that zone. You'll have to manually go into your domain registration options to correct name servers, in addition to wait around for like up to 48 hours for changes to propagate. For more details, see [this documentation](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-domain-unavailable.html).
 
 # Pipeline
-WIP
+
+In this step, we're going to hook up the CDK deploy to our GitHub actions so that we deploy whenever we get a new change on our release branch. This should be relatively straightforward, though I don't really have the capability to test this because the release branch isn't ready yet.
+
+Here's basically the main snippet we're going to add to the GitHub action to enable the CDK behavior, using [this GitHub action](https://github.com/two4suited/aws-cdk-dotnet-github-action):
+
+```yaml
+- name: CDK deploy
+  uses: two4suited/aws-cdk-dotnet-github-action@master
+  with:
+    cdk_subcommand: 'deploy'
+    args: '--require-approval never'
+  env:
+    AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+    AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
+```
+
+I'll add the secrets to provide the GitHub action permission to access my AWS space.
