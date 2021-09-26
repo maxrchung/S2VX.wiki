@@ -47,6 +47,7 @@ I bought the s2vx.com domain a while ago through GoDaddy. I do have the option t
 The [AWS Cloud Development Kit (CDK)](https://aws.amazon.com/cdk/) is a programmatic way to manage [infrastructure of code](https://en.wikipedia.org/wiki/Infrastructure_as_code). It allows us to use a programming language, like C#, to determine the resources and configurations we want in AWS. It's probably overkill to use CDK for a small Amplify project like this, but I think it's been an interesting tool to pick up and relieves us of having to manually click things in the console.
 
 To use CDK, first I created a C# project using the CDK .NET template. I called it S2VX.Deploy. Then we specify a "Stack", which is a bundle of resources that we want to deploy into AWS. In our case, we really only 1 resource, our Amplify app, that we want to deploy in our stack. So the bulk of all the CDK code is pretty much just this:
+
 ```csharp
 public class S2VXStack : Stack {
     internal S2VXStack(Construct scope, string id, IStackProps props = null) : base(scope, id, props) {
@@ -70,14 +71,29 @@ public class S2VXStack : Stack {
 }
 ```
 
-I think it's pretty self explanatory, but basically it's just a few configurations to set up our Amplify app. Next, we need to go to the root of our repository and create a cdk.json file there. This file will tell our CDK tools how to execute our CDK deploy. Here's probably the most important line in there that tells CDK how to build and run our S2VX.Deploy project:
+I think it's pretty self explanatory, but basically it's just a few configurations to set up our Amplify app. Next, we need to go to the root of our repository and create a cdk.json file there. This file tells our CDK tools how to execute our CDK deploy. Here's probably the most important line in there that tells CDK how to build and run our S2VX.Deploy project:
 
 ```json
 "app": "dotnet run -p S2VX.Deploy/S2VX.Deploy.csproj",
 ```
 
+After we install the CDK CLI, we can now run some CDK commands to execute our deploy.
 
+```bash
+# Compiles our CDK code into a CDK template
+# This checks for any errors and makes sure everything is good for deployment
+cdk synth
 
+# We can run this to see the changes with our synthesized template and what's currently deployed
+cdk diff
+
+# Deploy the template
+# Note that for Amplify, we still have to manually initiate a build or push a new commit to trigger the amplify build and host process
+cdk deploy
+
+# Destroys the resources associated with our template
+# For Amplify, we need to manually cleanup webhooks in our GitHub repository
+cdk destroy
 
 why can't you register a domain through CDK? because registering a domain requires a 12 month commitment from the registrar. it's not a resource that can be readily brought up and down like other AWS cloud service https://stackoverflow.com/a/60594553/13183186
 
