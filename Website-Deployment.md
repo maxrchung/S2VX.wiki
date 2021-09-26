@@ -6,7 +6,7 @@ Initially I looked into Kubernetes since I wanted to get more experience with it
 
 I looked through some static host options and chose [AWS Amplify](https://aws.amazon.com/amplify/) for a simple hosting and continuous deployment process. Essentially, we give Amplify some basic configurations telling it where to find our repo and how to build the project. Amplify takes it from there and builds, publishes, hosts all the static files we need. Yeah, and I'm sticking with AWS so I can get more experience with it for work.
 
-# Build configurations
+# Amplify build configurations
 
 To tell Amplify how to build our project, we write some configurations in an amplify.yml file that sits at the root of the S2VX project. I followed a guide to get most of this down:
 
@@ -77,42 +77,21 @@ I think it's pretty self explanatory, but basically it's just a few configuratio
 "app": "dotnet run -p S2VX.Deploy/S2VX.Deploy.csproj",
 ```
 
-After we install the CDK CLI, we can now run some CDK commands to execute our deploy.
+After we install the CDK CLI, we can now run some CDK commands to execute our deploy. We can run these locally, but in the next section of this wiki, I'll also show how we'll hook this up with GitHub actions to run this automatically for releases.
 
-```bash
-# Compiles our CDK code into a CDK template
-# This checks for any errors and makes sure everything is good for deployment
-cdk synth
+* `cdk synth` Compiles our CDK code into a CDK template. This checks for any errors and makes sure everything is good for deployment.
+* `cdk diff` Run this to see the changes with our synthesized template and what's currently deployed
+* `cdk deploy` Deploys the template to AWS. Note that for Amplify, we still have to manually initiate a build or push a new commit to trigger the amplify build and host process
 
-# We can run this to see the changes with our synthesized template and what's currently deployed
-cdk diff
+![image](https://user-images.githubusercontent.com/3955187/134795472-f82b12ab-c487-4ee2-815f-e7fb28f34051.png)
 
-# Deploy the template
-# Note that for Amplify, we still have to manually initiate a build or push a new commit to trigger the amplify build and host process
-cdk deploy
+* `cdk destroy` Destroys the resources associated with our template. For Amplify, we need to manually cleanup webhooks in our GitHub repository.
 
-# Destroys the resources associated with our template
-# For Amplify, we need to manually cleanup webhooks in our GitHub repository
-cdk destroy
-```
+![image](https://user-images.githubusercontent.com/3955187/134795384-23cf46de-3925-4fca-bde3-00550fe0b8e6.png)
 
-why can't you register a domain through CDK? because registering a domain requires a 12 month commitment from the registrar. it's not a resource that can be readily brought up and down like other AWS cloud service https://stackoverflow.com/a/60594553/13183186
+One question that I had was - Can we manage our domain name through CDK as well? And the answer I found was not really, and I wouldn't recommend it. Some domain related things can't be done through CDK. For instance, you can't register a domain through CDK. This is because registering a domain requires a 12 month commitment from the registrar, so registration is not a resource that can be frequently brought up and down like other AWS services. You're pretty much stuck with clicking through the console to register domains. Here's a post with more details: https://stackoverflow.com/a/60594553/13183186
 
-i don't recommend configuring hosted zones in CDK.  see https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-domain-unavailable.html
-
-dotnet build
-
-cdk diff
-
-cdk synth
-
-cdk deploy
-- after a deployment, the site is not automatically built. you have to either manually initiate a build or push a new commit to trigger the amplify build and host process.
-
-cdk destroy
-- Make sure to clear out webhooks on GitHub repo
-
-
+There are some domain configurations you can control through CDK, for example Hosted Zones. Hosted Zones are like DNS record sets. They contain a number of DNS records that allow you to to configure a domain's DNS rules. However, I've found through some testing that bringing up and down Hosted Zones with CDK is not a fun time. Each time you create a new zone, it seems like there are new name server configurations that are different for that zone. You'll have to manually go into your domain registration options to correct name servers, in addition to wait around for like up to 48 hours for changes to propagate. For more details: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-domain-unavailable.html
 
 # Pipeline
 WIP
