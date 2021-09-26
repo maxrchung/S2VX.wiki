@@ -94,6 +94,7 @@ cdk deploy
 # Destroys the resources associated with our template
 # For Amplify, we need to manually cleanup webhooks in our GitHub repository
 cdk destroy
+```
 
 why can't you register a domain through CDK? because registering a domain requires a 12 month commitment from the registrar. it's not a resource that can be readily brought up and down like other AWS cloud service https://stackoverflow.com/a/60594553/13183186
 
