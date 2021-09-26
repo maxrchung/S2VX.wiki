@@ -47,6 +47,8 @@ WIP
 
 why can't you register a domain through CDK? because registering a domain requires a 12 month commitment from the registrar. it's not a resource that can be readily brought up and down like other AWS cloud service https://stackoverflow.com/a/60594553/13183186
 
+i don't recommend configuring hosted zones in CDK.  see https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-domain-unavailable.html
+
 dotnet build
 
 cdk diff
@@ -58,6 +60,8 @@ cdk deploy
 
 cdk destroy
 - Make sure to clear out webhooks on GitHub repo
+
+
 
 # Pipeline
 WIP
