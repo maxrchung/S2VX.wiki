@@ -50,6 +50,7 @@ dotnet build
 cdk synth
 
 cdk deploy
+- after a deployment, the site is not automatically built. you have to either manually initiate a build or push a new commit to trigger the amplify build and host process.
 
 cdk destroy
 - Make sure to clear out webhooks on GitHub repo
