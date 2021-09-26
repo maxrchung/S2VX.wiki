@@ -45,6 +45,8 @@ I bought the s2vx.com domain a while ago through GoDaddy. I do have the option t
 # CDK
 WIP
 
+why can't you register a domain through CDK? because registering a domain requires a 12 month commitment from the registrar. it's not a resource that can be readily brought up and down like other AWS cloud service https://stackoverflow.com/a/60594553/13183186
+
 dotnet build
 
 cdk synth
