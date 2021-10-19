@@ -13,8 +13,8 @@ In Visual Studio, you can also debug your code by placing breakpoints in your co
 
 ![image](https://user-images.githubusercontent.com/3955187/106703090-5ded4100-659e-11eb-8ba7-e09a1f65fc44.png)
 
-# HeadlessTests
-Headless tests are tests that use the NUnit hooks but do not use the osu!framework GUI. As we'll see in the next section, osu!framework has a nice visual testing GUI that lets you visually inspect and run tests. In contrast, headless tests run only in code.
+# UnitTests
+Unit tests are tests that use the NUnit hooks but do not use the osu!framework GUI. As we'll see in the next section, osu!framework has a nice visual testing GUI that lets you visually inspect and run tests.
 
 You can read this simple [MSDN guide to NUnit](https://docs.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-nunit) for a quick intro to NUnit and its syntax, followed by the [NUnit documentation](https://docs.nunit.org/articles/nunit/intro.html) for additional details. I'm not a NUnit expert by any means, but I'll present a simple snippet of one of our tests and briefly talk about its various parts. This test verifies that if no input is provided to the Validate function, the result is not successful and has an error message.
 
